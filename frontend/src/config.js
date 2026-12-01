@@ -9,4 +9,4 @@
  *   Node.js: `ws://${window.location.hostname}:3001/jogo`
  *   Java:    `ws://${window.location.hostname}:8080/jogo`
  */
-export const URL_SERVIDOR = "wss://memoria-java-joca.onrender.com/jogo";
+export const URL_SERVIDOR = "wss://memoria-node-joca.onrender.com/jogo";
