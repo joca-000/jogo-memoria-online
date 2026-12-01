@@ -1,0 +1,296 @@
+/* ===== Tela inicial e sala de espera ===== */
+
+.tela-centralizada {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.painel-inicio {
+    width: 100%;
+    max-width: 480px;
+    background: var(--painel);
+    border: 1px solid var(--painel-borda);
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: var(--sombra);
+}
+
+.cabecalho-inicio {
+    text-align: center;
+    margin-bottom: 1.8rem;
+}
+
+.cabecalho-inicio h1 {
+    font-size: 2.2rem;
+    margin-top: 0.8rem;
+}
+
+.subtitulo {
+    color: var(--texto-suave);
+    margin-top: 0.3rem;
+}
+
+/* Logo: duas cartinhas balançando */
+.logo {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.logo-carta {
+    width: 52px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--roxo), #5546d6);
+    box-shadow: 0 4px 0 #3c2fa8;
+    animation: balancar 2.4s ease-in-out infinite;
+}
+
+.logo-carta-virada {
+    background: #fff;
+    box-shadow: 0 4px 0 #cfcae8;
+    animation-delay: 0.3s;
+}
+
+@keyframes balancar {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50%      { transform: rotate(6deg) translateY(-6px); }
+}
+
+/* ----- Formulário ----- */
+.rotulo,
+.secao h2 {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    margin-bottom: 0.7rem;
+}
+
+.campo-texto {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 2px solid var(--painel-borda);
+    background: var(--fundo-2);
+    color: var(--texto);
+    font: inherit;
+    font-size: 1.05rem;
+    transition: border-color 0.2s;
+}
+
+.campo-texto:focus {
+    outline: none;
+    border-color: var(--destaque);
+}
+
+.campo-texto:disabled {
+    opacity: 0.5;
+}
+
+.msg-erro {
+    margin-top: 0.6rem;
+    color: var(--erro);
+    font-size: 0.9rem;
+}
+
+.situacao-sala {
+    margin: 1rem 0 0;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: rgba(255, 184, 77, 0.1);
+    border: 1px solid rgba(255, 184, 77, 0.35);
+    color: var(--destaque);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.situacao-sala.aguardando {
+    background: rgba(124, 108, 255, 0.12);
+    border-color: rgba(124, 108, 255, 0.4);
+    color: var(--texto);
+    animation: respirar 2s ease-in-out infinite;
+}
+
+@keyframes respirar {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.6; }
+}
+
+.botao-largo {
+    width: 100%;
+    margin-top: 1.2rem;
+    font-size: 1.1rem;
+    padding: 0.95rem;
+}
+
+.botao-sair {
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+    padding: 0.7rem;
+}
+
+/* Quem já está na sala (tela inicial) */
+.quem-esta {
+    margin-top: 1.2rem;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.lista-mini {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+}
+
+.lista-mini li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--fundo-2);
+    color: var(--texto);
+    animation: entrar 0.25s ease-out;
+}
+
+.bolinha {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cor);
+    box-shadow: 0 0 10px var(--cor);
+}
+
+/* ----- Sala de espera ----- */
+.secao {
+    margin-bottom: 1.4rem;
+}
+
+.lista-jogadores {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.item-jogador {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: var(--fundo-2);
+    border-left: 4px solid var(--cor);
+    animation: entrar 0.3s ease-out;
+}
+
+.nome-jogador {
+    flex: 1;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.etiqueta-voce,
+.etiqueta-anfitriao {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+}
+
+.etiqueta-voce {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--texto);
+}
+
+.etiqueta-anfitriao {
+    background: rgba(255, 184, 77, 0.18);
+    color: var(--destaque);
+}
+
+@keyframes entrar {
+    from { opacity: 0; transform: translateX(-15px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Escolha de dificuldade */
+.opcoes-nivel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+}
+
+.opcao-nivel input {
+    position: absolute;
+    opacity: 0;
+}
+
+.opcao-nivel span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.8rem 0.4rem;
+    border-radius: 12px;
+    border: 2px solid var(--painel-borda);
+    background: var(--fundo-2);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.opcao-nivel small {
+    color: var(--texto-suave);
+}
+
+.opcao-nivel input:checked + span {
+    border-color: var(--destaque);
+    background: rgba(255, 184, 77, 0.12);
+}
+
+.opcao-nivel input:disabled + span {
+    cursor: default;
+}
+
+.opcao-nivel input:disabled:not(:checked) + span {
+    opacity: 0.45;
+}
+
+.opcao-nivel input:focus-visible + span {
+    outline: 2px solid var(--roxo);
+}
+
+/* ----- Rodapé com o servidor conectado ----- */
+.rodape-servidor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+}
+
+.bolinha-status {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--erro);
+}
+
+.rodape-servidor.online .bolinha-status {
+    background: #6be38f;
+    box-shadow: 0 0 8px #6be38f;
+}

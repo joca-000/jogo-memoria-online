@@ -1,0 +1,16 @@
+{
+  "name": "jogo-memoria-backend-node",
+  "version": "1.0.0",
+  "description": "Backend do Jogo da Memória online (Node.js + WebSocket)",
+  "type": "module",
+  "main": "src/servidor.js",
+  "scripts": {
+    "start": "node src/servidor.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,27 @@
+# Blueprint do Render: cria os 3 serviços de uma vez (New > Blueprint)
+services:
+  # Backend principal: Node.js
+  - type: web
+    name: memoria-node-joca
+    runtime: node
+    plan: free
+    rootDir: backend-node
+    buildCommand: npm install
+    startCommand: npm start
+
+  # Segundo backend: Java / Spring Boot (via Docker)
+  - type: web
+    name: memoria-java-joca
+    runtime: docker
+    plan: free
+    rootDir: backend-java
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+
+  # Frontend React (site estático)
+  - type: web
+    name: memoria-front-joca
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist

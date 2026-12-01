@@ -1,0 +1,95 @@
+:root {
+    --fundo: #14122b;
+    --fundo-2: #1f1c3f;
+    --painel: #26224d;
+    --painel-borda: #3a3570;
+    --texto: #f1efff;
+    --texto-suave: #a9a4d6;
+    --destaque: #ffb84d;
+    --destaque-escuro: #e0952a;
+    --roxo: #7c6cff;
+    --erro: #ff6b6b;
+    --raio: 14px;
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --fonte: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--fonte);
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(124, 108, 255, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(255, 184, 77, 0.15), transparent 40%),
+        var(--fundo);
+    background-attachment: fixed;
+}
+
+h1, h2 {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.botao {
+    display: inline-block;
+    border: none;
+    border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+}
+
+.botao:active {
+    transform: translateY(0);
+}
+
+.botao:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.botao-principal {
+    background: var(--destaque);
+    color: #2b1d00;
+    box-shadow: 0 6px 0 var(--destaque-escuro);
+}
+
+.botao-principal:hover {
+    box-shadow: 0 8px 0 var(--destaque-escuro);
+}
+
+.botao-secundario {
+    background: transparent;
+    color: var(--texto);
+    border: 2px solid var(--painel-borda);
+}
+
+.botao-secundario:hover {
+    border-color: var(--roxo);
+    background: rgba(124, 108, 255, 0.12);
+}
+
+.botao-pequeno {
+    padding: 0.45rem 1rem;
+    font-size: 0.9rem;
+}
+
+.cor-jogador-0 { --cor: #ff6b8b; }
+.cor-jogador-1 { --cor: #4dc3ff; }
+.cor-jogador-2 { --cor: #6be38f; }
+.cor-jogador-3 { --cor: #c38bff; }
